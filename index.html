@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Check a website and download a security configuration assessment.">
+<title>DAST Platform | Website Assessment</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1019;--surface:#111925;--line:#233142;--muted:#a0afc1;--text:#edf4fb;--teal:#53e2c3;--red:#ff8596;--amber:#ffd07a;--blue:#80b6ff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 'Inter',system-ui,sans-serif}a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--teal);outline-offset:3px}[hidden]{display:none!important}.sidebar{width:228px;position:fixed;inset:0 auto 0 0;background:#0e1520;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:26px 16px}.brand{display:flex;gap:11px;align-items:center;margin:0 7px 39px;color:var(--text);font-weight:800;font-size:19px;letter-spacing:-.5px}.brand:hover{text-decoration:none}.teal,.brandmark{color:var(--teal)}.brandmark,.avatar{display:grid;place-items:center;width:39px;height:39px;background:#142e32;border:1px solid #23514f;border-radius:10px;font-size:27px}.brand small,.sidefoot small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.25px}.navtitle{color:#8497ae;font-size:10px;letter-spacing:1.5px;font-weight:750;margin:0 11px 9px}nav{display:grid;gap:4px;margin-bottom:27px}nav a{padding:9px 12px;color:#b2becd;border:1px solid transparent;border-radius:8px}nav a:hover,nav a[aria-current]{background:#142b30;color:var(--teal);text-decoration:none;border-color:#204044}nav i{display:inline-block;width:24px;font-style:normal}.sidefoot{margin-top:auto;border-top:1px solid var(--line);padding:17px 5px 0;display:flex;align-items:center;gap:11px;font-weight:650}.avatar{font-size:12px;color:var(--teal)}.sidefoot small{letter-spacing:.4px}.workspace{margin-left:228px}header{height:66px;border-bottom:1px solid var(--line);padding:0 32px;display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:13px}header b{padding:0 8px;color:#64768b}header strong{color:var(--text)}.mode{display:flex;align-items:center;gap:8px;border:1px solid #294348;border-radius:20px;padding:4px 11px;color:var(--teal);background:#102526}.mode i,.radar i{width:6px;height:6px;background:var(--teal);border-radius:50%;box-shadow:0 0 10px var(--teal)}main{max-width:1390px;margin:auto;padding:30px 32px 16px}.hero{min-height:255px;position:relative;overflow:hidden;display:flex;align-items:center;padding:33px 35px;border:1px solid #28434b;border-radius:15px;background:linear-gradient(110deg,#14242e,#10252c 68%,#102f34)}.hero>div:first-child{z-index:1}.eyebrow{font:700 11px system-ui;letter-spacing:2px;color:var(--teal);margin-bottom:10px}h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,4vw,48px);line-height:1.1;letter-spacing:-.04em}h2{font-size:19px;letter-spacing:-.025em}p{color:var(--muted)}.hero p,.top p{margin:12px 0 21px;max-width:550px}.primary,.secondary{border:1px solid transparent;padding:9px 15px;border-radius:8px;font-weight:750;background:var(--teal);color:#08221d}.primary:hover{background:#8cf3dd}.secondary{background:#1a2838;color:var(--text);border-color:#34485d}.radar{position:absolute;right:5%;top:50%;transform:translateY(-50%);width:240px;height:240px;display:grid;place-items:center;color:#7af9d7;background-image:linear-gradient(#56dcb31b 1px,transparent 1px),linear-gradient(90deg,#56dcb31b 1px,transparent 1px);background-size:24px 24px;mask-image:radial-gradient(ellipse,#000 45%,transparent 76%)}.radar .rings{position:absolute;inset:8%;border-radius:50%;background:repeating-radial-gradient(circle,#68efd43d 0 1px,transparent 2px 23px),conic-gradient(from 25deg,transparent,#59e6c02a 55deg,transparent 56deg)}.radar span{z-index:1;font-size:90px;line-height:1;text-shadow:0 0 23px #53e2c388}.radar i{position:absolute;top:29%;left:63%}.radar i:nth-of-type(2){top:68%;left:26%}.radar i:nth-of-type(3){top:63%;left:75%}.section-head,.panel-head{display:flex;justify-content:space-between;align-items:center;gap:14px}.section-head{margin:26px 0 13px}.top{margin:4px 0 25px}.top h1{max-width:840px}.section-head a,.panel-head a{font-size:13px;white-space:nowrap}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:23px}.card,.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px}.card{padding:15px 17px}.card a{color:inherit;display:block}.card span{font-size:13px;color:var(--muted)}.card strong{display:block;font-size:29px;margin-top:4px}.high{color:var(--red)}.medium{color:var(--amber)}.low{color:var(--blue)}.informational{color:var(--teal)}.panel-head,.filters{padding:15px 18px}.panel-head p,.section-head p{font-size:13px;margin-top:3px}.table{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;min-width:570px}th,td{padding:11px 18px;border-top:1px solid var(--line);overflow-wrap:anywhere}th{color:var(--muted);font-size:11px;letter-spacing:.5px;background:#0e1621}td{font-size:13px}td button{border:0;background:none;color:var(--text);padding:0;text-align:left;font-weight:650}td button:hover{text-decoration:underline}.badge{font-size:11px;border:1px solid currentColor;border-radius:14px;padding:2px 7px;white-space:nowrap}.filters,.actions{display:flex;gap:12px;flex-wrap:wrap}.filters label{display:grid;gap:5px;color:var(--muted);font-size:13px}.filters input,.filters select{background:#0e1621;border:1px solid #34485d;color:var(--text);padding:8px 10px;border-radius:7px}.report{padding:22px}.report p{margin:8px 0 17px}.people{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}.people div{border:1px solid var(--line);border-radius:8px;padding:14px}.people small{color:var(--teal)}dialog{color:var(--text);background:var(--surface);border:1px solid #385161;border-radius:12px;padding:25px;width:min(620px,90vw);overflow-wrap:anywhere}dialog::backdrop{background:#06090ecc}.close{float:right;padding:2px 10px}.detailtext{margin:8px 0 18px;white-space:pre-wrap}#notice:not(:empty){padding:10px 0;color:var(--teal)}.empty{padding:20px}footer{display:flex;justify-content:space-between;margin-top:24px;color:var(--muted);font-size:12px}
+@media(max-width:1000px){.radar{right:-2%;opacity:.52}.hero p{max-width:380px}}@media(max-width:760px){.sidebar{position:static;width:auto;padding:12px;border-right:0;border-bottom:1px solid var(--line);flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px}.brand{margin:0 8px 0 0}.sidebar nav{display:flex;margin:0;flex-wrap:wrap}.navtitle,.sidefoot,nav i{display:none}nav a{padding:5px 7px}.workspace{margin:0}main,header{padding-left:15px;padding-right:15px}.hero{padding:24px 19px}.radar{right:-75px;opacity:.32}.people{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.top{align-items:flex-start;flex-direction:column}}@media(max-width:370px){.section-head a{white-space:normal}.brand small{display:none}}
+
+.url-form{display:grid;gap:5px;max-width:540px}.url-form label,#headers-form label{font-size:13px;color:var(--muted)}.url-form>div{display:flex;gap:8px;flex-wrap:wrap}.url-form input,#headers{min-width:0;background:#0c1721;border:1px solid #44606c;color:var(--text);border-radius:8px;padding:9px 11px;font:inherit}.url-form input{flex:1 1 210px}.web-check{margin-top:18px}.web-check .panel-head{overflow-wrap:anywhere}.web-check dl{margin:0}.check-row{padding:10px 18px;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(145px,1fr) minmax(175px,2fr);gap:6px 16px}.check-row dt{font-weight:650;overflow-wrap:anywhere}.check-row dd{margin:0;color:var(--muted);overflow-wrap:anywhere;font-size:13px}.check-row .badge{display:inline-block;margin:0 7px 3px 0}#manual-review{border-top:1px solid var(--line);padding:13px 18px}#manual-review summary{cursor:pointer;color:var(--teal)}#headers-form{display:grid;justify-items:start;gap:9px;margin-top:10px}#headers{width:100%;resize:vertical}#headers:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+@media(max-width:490px){.check-row{grid-template-columns:1fr}.url-form .primary{width:100%}}
+
+.hero>div:first-child{width:min(100%,600px)}
+#report-actions{padding:16px 18px;border-top:1px solid var(--line)}
+#project{margin-top:20px}
+.scope{margin-bottom:16px}
+footer{gap:12px;flex-wrap:wrap}
+a.secondary{display:inline-block;font-size:13px}
+@media print{
+  :root{color-scheme:light;--text:#101820;--muted:#334155;--line:#a6b2c0}
+  body,.panel{background:white;color:var(--text)}
+  .sidebar,.workspace>header,.hero,#project,footer,#report-actions{display:none}
+  .workspace{margin:0}
+  main{padding:0}
+  .web-check{margin:0}
+  .check-row{break-inside:avoid}
+  .badge{color:#101820}
+}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+<a class="brand" href="#overview"><span class="brandmark" aria-hidden="true">⬡</span><span>DAST<span class="teal">Platform</span><small>SECURITY WORKSPACE</small></span></a>
+<div class="navtitle">WORKSPACE</div>
+<nav aria-label="Workspace"><a href="#overview"><i aria-hidden="true">▦</i> Website check</a><a href="#project"><i aria-hidden="true">ⓘ</i> About project</a></nav>
+<div class="sidefoot"><span class="avatar">KM</span><span>Project 13<small>KM - 3435</small></span></div>
+</aside>
+<div class="workspace"><header><strong>Website assessment</strong><a class="secondary" href="./index.html" download="index.html">↓ Download website HTML</a></header>
+<main id="overview">
+<div class="hero"><div><div class="eyebrow">APPLICATION SECURITY</div><h1>Check a website</h1><p>Enter a website URL to check HTTPS reachability and review the security headers its server shares with your browser.</p>
+<form id="website-form" class="url-form"><label for="website-url">Website URL</label><div><input id="website-url" type="text" inputmode="url" autocomplete="url" spellcheck="false" required placeholder="https://example.com"><button class="primary" id="check-button" type="submit">Check website →</button></div></form></div><div class="radar" aria-hidden="true"><div class="rings"></div><span>⬡</span><i></i><i></i><i></i></div></div>
+
+<section class="panel web-check" id="check-panel" hidden aria-labelledby="check-title">
+<div class="panel-head"><div><h2 id="check-title">Website assessment report</h2><p id="check-status" role="status"></p></div></div>
+<div id="check-results"></div>
+<div class="actions" id="report-actions" hidden>
+<button class="primary" id="json" type="button">Download JSON</button>
+<button class="secondary" id="csv" type="button">Download CSV</button>
+<button class="secondary" id="pdf" type="button">Print / Save as PDF</button>
+</div>
+</section>
+<section class="panel report" id="project">
+<div class="eyebrow">PROJECT 13 · KM - 3435</div>
+<h2>Dynamic Application Security Testing (DAST) Automation Platform</h2>
+<p class="scope">The academic proposal describes a MERN platform with OWASP ZAP integration. This browser-based edition checks HTTPS reachability and visible response headers. It generates a report directly from the URL assessment.</p>
+<h2>Project team</h2><div class="people"><div><small>STUDENT · 12000223034</small><h3>Nabanita Kundu</h3></div><div><small>STUDENT · 12000223035</small><h3>Neha Ghosh</h3></div><div><small>PROJECT SUPERVISOR</small><h3>Prof. Md. Keramot Hossain Mondal</h3></div></div>
+</section>
+<footer><span>DAST Platform · Project 13</span><span>Check websites you own or have permission to assess.</span></footer>
+</main></div>
+<script>
+'use strict';
+const get = id => document.getElementById(id);
+function node(tag, value, className) {
+  const element = document.createElement(tag);
+  element.textContent = value;
+  if (className) element.className = className;
+  return element;
+}
+let report;
+let checkedUrl;
+const headerChecks = [
+  ['strict-transport-security', 'HSTS header', 'Add a Strict-Transport-Security header after confirming HTTPS works for the intended domains.'],
+  ['content-security-policy', 'Content Security Policy', 'Add a Content-Security-Policy header that limits where the page can load content from.'],
+  ['x-content-type-options', 'MIME sniffing protection', 'Set X-Content-Type-Options to nosniff.'],
+  ['referrer-policy', 'Referrer Policy', 'Set a Referrer-Policy suited to the application, such as strict-origin-when-cross-origin.']
+];
+const passed = 'Passed';
+const attention = 'Needs attention';
+const unchecked = 'Not checked';
+let activeCheck;
+let connectionResults = [];
+
+function websiteUrl(input) {
+  const value = input.trim();
+  const url = new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(value) ? value : 'https://' + value);
+  const publicDomain = /^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z][a-z0-9-]{1,62}$/i;
+  if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password ||
+      url.port || !publicDomain.test(url.hostname) ||
+      /\.(?:local|localhost|internal|test|invalid|onion|home|lan)$/i.test(url.hostname)) {
+    throw new Error('Enter a public website address using HTTPS or HTTP and a standard port.');
+  }
+  url.hash = '';
+  url.search = '';
+  return url;
+}
+
+function reviewHeaders(headers, complete) {
+  return headerChecks.map(([key, label, advice]) => {
+    const value = headers?.get(key)?.trim();
+    if (!value && !complete) return [label, unchecked, 'The target did not expose this header to the browser. Its presence could not be verified.'];
+    if (!value) return [label, attention, advice];
+    if (key === 'x-content-type-options' && value.toLowerCase() !== 'nosniff') return [label, attention, advice];
+    if (key === 'strict-transport-security') {
+      const age = value.match(/(?:^|;)\s*max-age\s*=\s*(\d+)\s*(?:;|$)/i);
+      if (!age || Number(age[1]) <= 0) return [label, attention, advice];
+    }
+    return [label, passed, 'Header present. Policy coverage requires separate review.'];
+  });
+}
+
+function drawChecks(headers, complete = false) {
+  const rows = [...connectionResults, ...reviewHeaders(headers, complete),
+    ['SQL injection and XSS', unchecked, 'These require separate dynamic testing. This assessment checks HTTPS and visible headers.']];
+  report = {target: checkedUrl, checkedAt: new Date().toISOString(),
+    checks: rows.map(([check, status, guidance]) => ({check, status, guidance}))};
+  get('report-actions').hidden = false;
+  const list = node('dl', '');
+  for (const [name, status, detail] of rows) {
+    const row = node('div', '', 'check-row');
+    const description = node('dd', '');
+    const color = status === passed ? 'informational' : status === attention ? 'medium' : 'low';
+    description.append(node('span', status, 'badge ' + color), document.createTextNode(detail));
+    row.append(node('dt', name), description);
+    list.append(row);
+  }
+  get('check-results').replaceChildren(list);
+}
+
+get('website-form').onsubmit = async event => {
+  event.preventDefault();
+  activeCheck?.abort();
+  const controller = new AbortController();
+  activeCheck = controller;
+  const status = get('check-status');
+  const button = get('check-button');
+  get('check-panel').hidden = false;
+  get('report-actions').hidden = true;
+  report = null;
+  get('check-results').replaceChildren();
+  let url;
+  try {
+    url = websiteUrl(get('website-url').value);
+  } catch {
+    status.textContent = 'Enter a valid public HTTPS or HTTP website address, such as https://example.com.';
+    button.textContent = 'Check website →';
+    return;
+  }
+
+  status.textContent = 'Checking ' + url.href + '…';
+  button.textContent = 'Checking…';
+  connectionResults = [];
+  let headers;
+  if (url.protocol === 'http:') {
+    connectionResults.push(['HTTPS', attention, 'The supplied address uses HTTP. Enter its HTTPS address to check that endpoint.']);
+  } else {
+    const timeout = setTimeout(() => controller.abort(), 8000);
+    const options = {method:'HEAD', credentials:'omit', redirect:'error', referrerPolicy:'no-referrer', signal:controller.signal};
+    try {
+      const response = await fetch(url, options).catch(() => {
+        if (controller.signal.aborted) throw new Error('Website check timed out.');
+        return fetch(url, {...options, mode:'no-cors'});
+      });
+      if (activeCheck !== controller) return;
+      connectionResults.push(['HTTPS', passed, 'The browser received a response over HTTPS.']);
+      if (response.type === 'opaque') {
+        connectionResults.push(['HTTP status', unchecked, 'The website does not expose its response to this browser origin.']);
+      } else {
+        headers = response.headers;
+        connectionResults.push(['HTTP status', response.ok ? passed : attention, 'The server responded with HTTP ' + response.status + '.']);
+      }
+    } catch {
+      if (activeCheck !== controller) return;
+      connectionResults.push(['HTTPS', unchecked, 'The browser could not verify this address. If it redirects, try the final URL shown when you open it in a separate tab.']);
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+  if (activeCheck !== controller) return;
+  status.textContent = 'Basic checks for ' + url.href;
+  button.textContent = 'Check website →';
+  checkedUrl = url.href;
+  drawChecks(headers);
+};
+
+
+function download(name, type, content) {
+  const url = URL.createObjectURL(new Blob([content], {type}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = name;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+get('json').onclick = () => download('dast-report.json', 'application/json', JSON.stringify(report, null, 2));
+get('csv').onclick = () => {
+  function cell(value) {
+    const text = /^[\s]*[=+@-]/.test(value) ? "'" + value : value;
+    return '"' + text.replaceAll('"', '""') + '"';
+  }
+  const rows = [['Target', 'Checked at', 'Check', 'Status', 'Guidance'],
+    ...report.checks.map(row => [report.target, report.checkedAt, row.check, row.status, row.guidance])];
+  download('dast-report.csv', 'text/csv;charset=utf-8', rows.map(row => row.map(cell).join(',')).join('\r\n'));
+};
+get('pdf').onclick = () => window.print();
+</script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a612b12faa8a3d5a',t:'MTc5NTc5ODg1OA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a612b12faa8a3d5a',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body></html>
