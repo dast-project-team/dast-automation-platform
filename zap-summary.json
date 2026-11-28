@@ -1,0 +1,8 @@
+{
+  "target": "https://naba-03.github.io/dast-automation-platform/",
+  "assessedAt": null,
+  "xss": {
+    "status": "Not tested",
+    "summary": "No completed XSS assessment has been recorded."
+  }
+}
