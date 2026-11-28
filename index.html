@@ -263,6 +263,7 @@ byId("website-form").addEventListener("submit", async event => {
     if (!response.ok) throw new Error(data?.error || "The assessment service returned an error.");
     if (!validateResponse(data)) throw new Error("The assessment service returned an incomplete report.");
     const report = buildReport(data.status, data.headers, "Live assessment");
+    await attachCompletedZapResult(report);
     showReport(report);
     saveLiveReport(report);
     message.textContent = "";
@@ -391,7 +392,44 @@ function saveLiveReport(report) {
       "This browser could not save the report. You can still download it.";
   }
 }
+async function attachCompletedZapResult(report) {
+  try {
+    const response = await fetch("./zap-summary.json", {
+      cache: "no-store",
+      signal: AbortSignal.timeout(3000)
+    });
+    if (!response.ok) return;
 
+    const result = await response.json();
+    if (
+      result.target !== report.target ||
+      !Number.isFinite(Date.parse(result.assessedAt)) ||
+      typeof result.xss?.summary !== "string"
+    ) return;
+
+    const row = report.checks.find(
+      check => check.check === "Cross-site scripting (XSS)"
+    );
+    if (!row) return;
+
+    const date = new Date(result.assessedAt).toLocaleDateString();
+    if (result.xss.status === "Finding recorded") {
+      row.status = "Needs attention";
+    } else if (result.xss.status === "No findings observed") {
+      row.status = "Passed";
+    } else {
+      return;
+    }
+
+    row.guidance = "Completed ZAP assessment on " + date + ": " +
+      result.xss.summary;
+    if (result.xss.status === "No findings observed") {
+      row.guidance += " This applies only to the scope of that assessment.";
+    }
+  } catch {
+    // Keep the live header report available if the results file is unavailable.
+  }
+}
 showReportHistory();
 </script>
 </body>
