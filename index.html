@@ -84,7 +84,12 @@
         <p>This report covers one HTTP response and the security headers listed above. A passing check applies only to the item shown. SQL injection and cross-site scripting require separate dynamic testing.</p>
       </div>
     </section>
-
+    <section class="panel project" id="history-section" aria-labelledby="history-title">
+  <h2 id="history-title">Report history</h2>
+  <p>The last 10 live reports are saved in this browser.</p>
+  <p id="history-status" role="status"></p>
+  <ul id="history-list"></ul>
+</section>
     <section class="panel project" id="project" aria-labelledby="project-title">
       <div class="eyebrow">Project 13 · KM - 3435</div>
       <h2 id="project-title">Dynamic Application Security Testing (DAST) Automation Platform</h2>
@@ -164,7 +169,18 @@ function buildReport(status, headers, source, checkedAt = new Date().toISOString
     const passes = rule.passes(value);
     rows.push([rule.title, passes ? "good" : "attention", passes ? rule.ok : rule.fix]);
   }
-  rows.push(["SQL injection and XSS", "unknown", "These require separate dynamic testing."]);
+  rows.push(
+  [
+    "SQL injection",
+    "unknown",
+    "Outside the scope of this header assessment. This deployment does not use a SQL database."
+  ],
+  [
+    "Cross-site scripting (XSS)",
+    "unknown",
+    "XSS testing was not performed. Review browser code that displays user input or API responses."
+  ]
+);
   return {
     target: targetUrl,
     checkedAt,
@@ -246,7 +262,9 @@ byId("website-form").addEventListener("submit", async event => {
     const data = await response.json();
     if (!response.ok) throw new Error(data?.error || "The assessment service returned an error.");
     if (!validateResponse(data)) throw new Error("The assessment service returned an incomplete report.");
-    showReport(buildReport(data.status, data.headers, "Live assessment"));
+    const report = buildReport(data.status, data.headers, "Live assessment");
+    showReport(report);
+    saveLiveReport(report);
     message.textContent = "";
   } catch (error) {
     const detail = error.name === "TimeoutError" ? "The assessment timed out. Try again." :
@@ -313,6 +331,68 @@ function updateNavigation() {
 }
 window.addEventListener("hashchange", updateNavigation);
 updateNavigation();
+const historyKey = "dast-live-report-history-v1";
+const historyList = byId("history-list");
+const historyStatus = byId("history-status");
+
+function readReportHistory() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(historyKey) || "[]");
+    if (!Array.isArray(saved)) return [];
+
+    return saved.filter(report =>
+      report &&
+      report.target === targetUrl &&
+      Number.isFinite(Date.parse(report.checkedAt)) &&
+      Array.isArray(report.checks) &&
+      report.checks.every(check =>
+        check &&
+        typeof check.check === "string" &&
+        Object.values(labels).includes(check.status) &&
+        typeof check.guidance === "string"
+      )
+    ).slice(0, 10);
+  } catch {
+    return [];
+  }
+}
+
+function showReportHistory() {
+  const reports = readReportHistory();
+  historyList.replaceChildren();
+  historyStatus.textContent = reports.length
+    ? ""
+    : "No live reports saved yet. Run an assessment to save your first report.";
+
+  for (const report of reports) {
+    const item = document.createElement("li");
+    const button = element(
+      "button",
+      "Open report · " + new Date(report.checkedAt).toLocaleString(),
+      "button"
+    );
+    button.type = "button";
+    button.addEventListener("click", () => {
+      showReport({ ...report, source: "Saved live assessment" });
+    });
+    item.append(button);
+    historyList.append(item);
+  }
+}
+
+function saveLiveReport(report) {
+  try {
+    const reports = [report, ...readReportHistory()].slice(0, 10);
+    localStorage.setItem(historyKey, JSON.stringify(reports));
+    showReportHistory();
+    historyStatus.textContent = "Latest assessment saved in this browser.";
+  } catch {
+    historyStatus.textContent =
+      "This browser could not save the report. You can still download it.";
+  }
+}
+
+showReportHistory();
 </script>
 </body>
 </html>
