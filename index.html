@@ -155,33 +155,38 @@ get('website-form').onsubmit = async event => {
   if (url.protocol === 'http:') {
     connectionResults.push(['HTTPS', attention, 'The supplied address uses HTTP. Enter its HTTPS address to check that endpoint.']);
   } else {
-    const timeout = setTimeout(() => controller.abort(), 8000);
-    const options = {method:'HEAD', credentials:'omit', redirect:'error', referrerPolicy:'no-referrer', signal:controller.signal};
+    const endpoint = new URL("https://dast-header-check.nabanitakundu03.workers.dev/check");
+    endpoint.searchParams.set("url", url.href);
+
     try {
-      const response = await fetch(url, options).catch(() => {
-        if (controller.signal.aborted) throw new Error('Website check timed out.');
-        return fetch(url, {...options, mode:'no-cors'});
+      const response = await fetch(endpoint, {
+        signal: AbortSignal.any([
+          controller.signal,
+          AbortSignal.timeout(12000),
+        ]),
       });
+      const data = await response.json();
+
       if (activeCheck !== controller) return;
-      connectionResults.push(['HTTPS', passed, 'The browser received a response over HTTPS.']);
-      if (response.type === 'opaque') {
-        connectionResults.push(['HTTP status', unchecked, 'The website does not expose its response to this browser origin.']);
-      } else {
-        headers = response.headers;
-        connectionResults.push(['HTTP status', response.ok ? passed : attention, 'The server responded with HTTP ' + response.status + '.']);
-      }
-    } catch {
+      if (!response.ok) throw new Error(data.error || "The check could not finish.");
+
+      headers = new Headers(data.headers);
+      connectionResults.push(["HTTPS", passed, "The backend received a response over HTTPS."]);
+      connectionResults.push([
+        "HTTP status",
+        data.status >= 200 && data.status < 300 ? passed : attention,
+        "The server responded with HTTP " + data.status + ".",
+      ]);
+    } catch (error) {
       if (activeCheck !== controller) return;
-      connectionResults.push(['HTTPS', unchecked, 'The browser could not verify this address. If it redirects, try the final URL shown when you open it in a separate tab.']);
-    } finally {
-      clearTimeout(timeout);
+      connectionResults.push(["HTTPS", unchecked, error.message || "The backend could not be reached."]);
     }
   }
   if (activeCheck !== controller) return;
   status.textContent = 'Basic checks for ' + url.href;
   button.textContent = 'Check website →';
   checkedUrl = url.href;
-  drawChecks(headers);
+  drawChecks(headers, Boolean(headers));
 };
 
 
