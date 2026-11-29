@@ -246,8 +246,8 @@ byId("website-form").addEventListener("submit", async event => {
   }
   let candidate;
   try { candidate = new URL(input.value.trim()).href; } catch {}
-  if (candidate !== targetUrl) {
-    message.textContent = "This deployment checks the approved GitHub Pages URL. Use the approved URL above.";
+    if (!candidate?.startsWith("https://")) {
+    message.textContent = "Enter a valid website URL starting with https://.";
     return;
   }
 
@@ -262,8 +262,23 @@ byId("website-form").addEventListener("submit", async event => {
     const data = await response.json();
     if (!response.ok) throw new Error(data?.error || "The assessment service returned an error.");
     if (!validateResponse(data)) throw new Error("The assessment service returned an incomplete report.");
-    const report = buildReport(data.status, data.headers, "Live assessment");
-    await attachCompletedZapResult(report);
+        const report = buildReport(data.status, data.headers, "Live assessment");
+    report.target = candidate;
+
+    if (candidate === targetUrl) {
+      await attachCompletedZapResult(report);
+    } else {
+      for (const check of report.checks) {
+        if (
+          check.check === "SQL injection" ||
+          check.check === "Cross-site scripting (XSS)"
+        ) {
+          check.status = "Not checked";
+          check.guidance = "This report covers HTTPS and response headers for this URL.";
+        }
+      }
+    }
+
     showReport(report);
     saveLiveReport(report);
     message.textContent = "";
@@ -343,7 +358,7 @@ function readReportHistory() {
 
     return saved.filter(report =>
       report &&
-      report.target === targetUrl &&
+      typeof report.target === "string" &&
       Number.isFinite(Date.parse(report.checkedAt)) &&
       Array.isArray(report.checks) &&
       report.checks.every(check =>
