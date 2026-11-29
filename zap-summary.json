@@ -1,5 +1,5 @@
 {
-  "target": "https://naba-03.github.io/dast-automation-platform/",
+  "target": "https://dast-project-team.github.io/dast-automation-platform/",
   "assessedAt": null,
   "xss": {
     "status": "Not tested",
